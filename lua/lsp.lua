@@ -22,7 +22,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         map({ "n", "x" }, "<leader>a", vim.lsp.buf.code_action, { buffer = ev.buf, desc = "Code Action" })
         map("n", "<leader>r", vim.lsp.buf.rename, { buffer = ev.buf, desc = "Rename symbol" })
-        map("n", "<leader>o", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Open diagnostic" })
         map("n", "<leader>ld", vim.diagnostic.setloclist, { buffer = ev.buf, desc = "Document Diagnostics" })
         map("n", "<leader>lf", vim.lsp.buf.format, { buffer = ev.buf, desc = "Format" })
     end,

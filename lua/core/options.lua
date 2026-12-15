@@ -1,6 +1,5 @@
 local options = {
     clipboard = "unnamedplus",               -- allows neovim to access the system clipboard
-    hlsearch = false,                        -- highlight all matches on previous search pattern
     ignorecase = true,                       -- ignore case in search patterns
     mouse = "",                              -- disable the mouse
     smartcase = true,                        -- smart case
