@@ -11,19 +11,18 @@ local servers = {
 }
 
 local on_attach = function(_, bufnr)
-    local lsp_map = require("helpers").lsp_map
+    local map = vim.keymap.set
     local tb = require("telescope.builtin")
 
-    lsp_map("gd", vim.lsp.buf.definition, bufnr, "Goto Definition")
-    lsp_map("gr", tb.lsp_references, bufnr, "Goto References")
-    lsp_map("gI", vim.lsp.buf.implementation, bufnr, "Goto Implementation")
-    lsp_map("gD", vim.lsp.buf.declaration, bufnr, "Goto Declaration")
+    map("n", "gd", vim.lsp.buf.definition, { buffer = bufnr, desc = "Goto Definition" })
+    map("n", "grr", tb.lsp_references, { buffer = bufnr, desc = "Goto References" })
+    map("n", "gD", vim.lsp.buf.declaration, { buffer = bufnr, desc = "Goto Declaration" })
 
-    lsp_map("<leader>a", vim.lsp.buf.code_action, bufnr, "Code Action")
-    lsp_map("<leader>r", vim.lsp.buf.rename, bufnr, "Rename symbol")
-    lsp_map("<leader>o", vim.diagnostic.open_float, bufnr, "Open diagnostic")
-    lsp_map("<leader>ld", vim.diagnostic.setloclist, bufnr, "Document Diagnostics")
-    lsp_map("<leader>lf", vim.lsp.buf.format, bufnr, "Format")
+    map({ "n", "x" }, "<leader>a", vim.lsp.buf.code_action, { buffer = bufnr, desc = "Code Action" })
+    map("n", "<leader>r", vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
+    map("n", "<leader>o", vim.diagnostic.open_float, { buffer = bufnr, desc = "Open diagnostic" })
+    map("n", "<leader>ld", vim.diagnostic.setloclist, { buffer = bufnr, desc = "Document Diagnostics" })
+    map("n", "<leader>lf", vim.lsp.buf.format, { buffer = bufnr, desc = "Format" })
 end
 
 local opts = {

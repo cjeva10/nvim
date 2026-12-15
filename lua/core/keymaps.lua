@@ -1,17 +1,16 @@
 --   Modes
 --   normal_mode = "n",
 --   insert_mode = "i",
---   visual_mode = "v",
---   visual_block_mode = "x",
+--   visual_mode = "x",
 --   term_mode = "t",
 --   command_mode = "c",
 
-local map = require("helpers").map
+local map = vim.keymap.set
 
 vim.g.mapleader = " "
 
 -- open terminal in current window
-map("n", "<leader>t", ":term<CR>")
+map("n", "<leader>t", "<cmd>term<CR>")
 map("t", "<esc>", "<C-\\><C-n>")
 
 -- helix-like g motions
@@ -23,16 +22,17 @@ map("n", "ge", "G")
 -- Redo
 map("n", "U", "<C-r>")
 
--- close all
-map("n", "<leader>qq", ":qa!<CR>")
-
 -- Visual --
 -- Stay in indent mode when moving indents
-map("v", "<", "<gv")
-map("v", ">", ">gv")
+map("x", "<", "<gv")
+map("x", ">", ">gv")
 
 map("n", "<", "<<")
 map("n", ">", ">>")
 
+-- Comment (remap because gcc and gc are themselves maps)
+map("n", "<leader>c", "gcc", { remap = true })
+map("x", "<leader>c", "gc", { remap = true })
+
 -- edit todos file
-map("n", "<leader>x", ":e ~/todos.md<CR>")
+map("n", "<leader>x", "<cmd>e ~/todos.md<CR>")

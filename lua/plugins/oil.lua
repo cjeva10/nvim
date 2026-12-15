@@ -19,5 +19,4 @@ local oil_toggle = function()
     end
 end
 
-local map = require("helpers").map
-map({ "n", "v", "x" }, "<leader>e", oil_toggle, "Open parent directory")
+vim.keymap.set({ "n", "x" }, "<leader>e", oil_toggle, { desc = "Open parent directory" })
