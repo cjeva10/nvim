@@ -23,12 +23,3 @@ vim.api.nvim_create_autocmd("PackChanged", {
         end
     end,
 })
-
--- Load colorscheme first so subsequent plugin UI picks up the theme.
-require("plugins.colorscheme")
-require("plugins.oil")
-require("plugins.lspconfig")
-require("plugins.telescope")
-require("plugins.gitsigns")
-require("plugins.cmp")
-require("plugins.treesitter")
