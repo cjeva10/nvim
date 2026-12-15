@@ -14,6 +14,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
                     vim.log.levels.ERROR
                 )
             end
+        elseif data.spec.name == "nvim-treesitter" and data.kind == "update" then
+            -- each plugin version only supports specific parser versions
+            if not data.active then
+                vim.cmd.packadd("nvim-treesitter")
+            end
+            vim.cmd("TSUpdate")
         end
     end,
 })

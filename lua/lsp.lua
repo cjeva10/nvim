@@ -10,26 +10,22 @@ local servers = {
     "ts_ls",
 }
 
-local on_attach = function(_, bufnr)
-    local map = vim.keymap.set
-    local tb = require("telescope.builtin")
+vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("lsp_keymaps", { clear = true }),
+    callback = function(ev)
+        local map = vim.keymap.set
+        local tb = require("telescope.builtin")
 
-    map("n", "gd", vim.lsp.buf.definition, { buffer = bufnr, desc = "Goto Definition" })
-    map("n", "grr", tb.lsp_references, { buffer = bufnr, desc = "Goto References" })
-    map("n", "gD", vim.lsp.buf.declaration, { buffer = bufnr, desc = "Goto Declaration" })
+        map("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Goto Definition" })
+        map("n", "grr", tb.lsp_references, { buffer = ev.buf, desc = "Goto References" })
+        map("n", "gD", vim.lsp.buf.declaration, { buffer = ev.buf, desc = "Goto Declaration" })
 
-    map({ "n", "x" }, "<leader>a", vim.lsp.buf.code_action, { buffer = bufnr, desc = "Code Action" })
-    map("n", "<leader>r", vim.lsp.buf.rename, { buffer = bufnr, desc = "Rename symbol" })
-    map("n", "<leader>o", vim.diagnostic.open_float, { buffer = bufnr, desc = "Open diagnostic" })
-    map("n", "<leader>ld", vim.diagnostic.setloclist, { buffer = bufnr, desc = "Document Diagnostics" })
-    map("n", "<leader>lf", vim.lsp.buf.format, { buffer = bufnr, desc = "Format" })
-end
+        map({ "n", "x" }, "<leader>a", vim.lsp.buf.code_action, { buffer = ev.buf, desc = "Code Action" })
+        map("n", "<leader>r", vim.lsp.buf.rename, { buffer = ev.buf, desc = "Rename symbol" })
+        map("n", "<leader>o", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Open diagnostic" })
+        map("n", "<leader>ld", vim.diagnostic.setloclist, { buffer = ev.buf, desc = "Document Diagnostics" })
+        map("n", "<leader>lf", vim.lsp.buf.format, { buffer = ev.buf, desc = "Format" })
+    end,
+})
 
-local opts = {
-    on_attach = on_attach,
-}
-
-for _, server in pairs(servers) do
-    vim.lsp.config(server, opts)
-    vim.lsp.enable(server)
-end
+vim.lsp.enable(servers)
