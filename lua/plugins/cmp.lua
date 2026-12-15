@@ -3,9 +3,6 @@ vim.pack.add({
 })
 
 require("blink.cmp").setup({
-    keymap = {
-        ["<C-e>"] = { "cancel", "fallback" },
-    },
     completion = {
         list = {
             selection = {
