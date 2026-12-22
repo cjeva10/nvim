@@ -27,3 +27,6 @@ for k, v in pairs(options) do
 end
 
 vim.opt.iskeyword:append "-"                           -- hyphenated words recognized by searches
+
+-- skip the python3 provider check
+vim.g.loaded_python3_provider = 0
